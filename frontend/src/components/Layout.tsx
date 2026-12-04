@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router'
+import { useAuth } from '../auth/useAuth'
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `rounded-md px-3 py-2 text-sm font-medium ${
@@ -6,15 +7,25 @@ const linkClass = ({ isActive }: { isActive: boolean }) =>
   }`
 
 export default function Layout() {
+  const { user, logout } = useAuth()
+
   return (
     <div className="min-h-screen">
       <header className="border-b border-slate-200 bg-white">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <span className="text-lg font-semibold text-indigo-600">JobTracker</span>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
             <NavLink to="/applications" end className={linkClass}>Applications</NavLink>
             <NavLink to="/applications/new" className={linkClass}>+ Add</NavLink>
+            <span className="mx-2 hidden h-6 w-px bg-slate-200 sm:block" />
+            <span className="hidden text-sm text-slate-500 sm:block">Hi, {user?.name.split(' ')[0]}</span>
+            <button
+              onClick={logout} // ProtectedRoute then redirects to /login
+              className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200"
+            >
+              Log out
+            </button>
           </div>
         </nav>
       </header>
