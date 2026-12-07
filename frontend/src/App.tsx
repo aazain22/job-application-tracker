@@ -1,9 +1,10 @@
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { GuestRoute, ProtectedRoute } from './auth/ProtectedRoute'
 import Layout from './components/Layout'
 import ApplicationForm from './pages/ApplicationForm'
 import Applications from './pages/Applications'
 import Dashboard from './pages/Dashboard'
+import Jobs from './pages/Jobs'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import Register from './pages/Register'
@@ -23,14 +24,20 @@ function App() {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/applications" element={<Applications />} />
-          <Route path="/applications/new" element={<ApplicationForm />} />
+          <Route path="/applications/new" element={<NewApplicationForm />} />
           <Route path="/applications/:id/edit" element={<ApplicationForm />} />
+          <Route path="/jobs" element={<Jobs />} />
         </Route>
       </Route>
 
       <Route path="*" element={<NotFound />} />
     </Routes>
   )
+}
+
+// A fresh form on every visit: clicking "+ Add" while a "Track it" form is open clears the pre-filled values.
+function NewApplicationForm() {
+  return <ApplicationForm key={useLocation().key} />
 }
 
 export default App

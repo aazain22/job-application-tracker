@@ -17,6 +17,7 @@ export default function Layout() {
           <div className="flex flex-wrap items-center gap-2">
             <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>
             <NavLink to="/applications" end className={linkClass}>Applications</NavLink>
+            <NavLink to="/jobs" className={linkClass}>Find Jobs</NavLink>
             <NavLink to="/applications/new" className={linkClass}>+ Add</NavLink>
             <span className="mx-2 hidden h-6 w-px bg-slate-200 sm:block" />
             <span className="hidden text-sm text-slate-500 sm:block">Hi, {user?.name.split(' ')[0]}</span>

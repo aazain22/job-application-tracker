@@ -3,12 +3,17 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
-import { Link, useNavigate, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { z } from 'zod'
 import { createApplication, getApplication, updateApplication } from '../api/applications'
 import { getErrorMessage } from '../api/client'
 import { inputClass } from '../lib/styles'
-import { STATUSES, type JobApplication, type JobApplicationInput } from '../types/application'
+import {
+  STATUSES,
+  type ApplicationPrefill,
+  type JobApplication,
+  type JobApplicationInput,
+} from '../types/application'
 
 // Validation rules. The backend will validate the same fields again.
 const schema = z.object({
@@ -62,6 +67,8 @@ export default function ApplicationForm() {
   const isEdit = Boolean(id)
   const appId = Number(id)
   const navigate = useNavigate()
+  // "Track it" on the Jobs page opens this form with the job's details filled in.
+  const prefill = (useLocation().state as { prefill?: ApplicationPrefill } | null)?.prefill
   const queryClient = useQueryClient()
 
   const { data: existing, isLoading, isError } = useQuery({
@@ -76,7 +83,7 @@ export default function ApplicationForm() {
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: emptyForm,
+    defaultValues: isEdit ? emptyForm : { ...emptyForm, ...prefill },
     values: existing ? toFormValues(existing) : undefined, // fills the form in edit mode
   })
 

@@ -16,3 +16,6 @@ export interface JobApplication {
 }
 
 export type JobApplicationInput = Omit<JobApplication, 'id'>
+
+// Passed in router state to /applications/new to pre-fill the form (e.g. "Track it" on the Jobs page).
+export type ApplicationPrefill = Partial<Record<'company' | 'role' | 'location' | 'jobUrl' | 'notes', string>>

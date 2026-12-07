@@ -59,6 +59,11 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.CONFLICT, "Email already used", ex.getMessage());
     }
 
+    @ExceptionHandler(JobSearchUnavailableException.class)
+    public ProblemDetail handleJobSearchUnavailable(JobSearchUnavailableException ex) {
+        return problem(HttpStatus.SERVICE_UNAVAILABLE, "Job search unavailable", ex.getMessage());
+    }
+
     @ExceptionHandler(NoResourceFoundException.class)
     public ProblemDetail handleNoRoute(NoResourceFoundException ex) {
         return problem(HttpStatus.NOT_FOUND, "Not found", "No endpoint at this path");
