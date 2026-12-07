@@ -1,4 +1,4 @@
-// Keep in sync with the Spring Boot auth DTOs later.
+// Matches AuthDtos in the Spring Boot backend.
 export interface User {
   id: number
   name: string

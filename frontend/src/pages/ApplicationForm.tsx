@@ -6,6 +6,7 @@ import toast from 'react-hot-toast'
 import { Link, useNavigate, useParams } from 'react-router'
 import { z } from 'zod'
 import { createApplication, getApplication, updateApplication } from '../api/applications'
+import { getErrorMessage } from '../api/client'
 import { inputClass } from '../lib/styles'
 import { STATUSES, type JobApplication, type JobApplicationInput } from '../types/application'
 
@@ -87,7 +88,7 @@ export default function ApplicationForm() {
       toast.success(isEdit ? 'Application updated' : 'Application added')
       navigate('/applications')
     },
-    onError: () => toast.error('Could not save application'),
+    onError: (error) => toast.error(getErrorMessage(error, 'Could not save application')),
   })
 
   const onSubmit = (values: FormValues) => saveMutation.mutate(toInput(values))

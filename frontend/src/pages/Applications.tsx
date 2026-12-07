@@ -3,6 +3,7 @@ import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { Link } from 'react-router'
 import { deleteApplication, getApplications } from '../api/applications'
+import { getErrorMessage } from '../api/client'
 import StatusBadge from '../components/StatusBadge'
 import { STATUSES, type ApplicationStatus } from '../types/application'
 
@@ -22,7 +23,7 @@ export default function Applications() {
       queryClient.invalidateQueries({ queryKey: ['applications'] })
       toast.success('Application deleted')
     },
-    onError: () => toast.error('Could not delete application'),
+    onError: (error) => toast.error(getErrorMessage(error, 'Could not delete application')),
   })
 
   const handleDelete = (id: number, company: string) => {

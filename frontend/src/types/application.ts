@@ -1,4 +1,4 @@
-// Keep this in sync with the Spring Boot DTO later.
+// Matches ApplicationResponse / ApplicationRequest in the Spring Boot backend.
 export const STATUSES = ['APPLIED', 'INTERVIEW', 'OFFER', 'REJECTED'] as const
 
 export type ApplicationStatus = (typeof STATUSES)[number]
@@ -9,9 +9,10 @@ export interface JobApplication {
   role: string
   status: ApplicationStatus
   appliedDate: string // YYYY-MM-DD
-  location?: string
-  jobUrl?: string
-  notes?: string
+  // Optional fields: the API returns null when they are empty.
+  location?: string | null
+  jobUrl?: string | null
+  notes?: string | null
 }
 
 export type JobApplicationInput = Omit<JobApplication, 'id'>

@@ -10,4 +10,7 @@ public interface JobApplicationRepository extends JpaRepository<JobApplication, 
     List<JobApplication> findAllByOwnerIdOrderByAppliedDateDescIdDesc(Long ownerId);
 
     Optional<JobApplication> findByIdAndOwnerId(Long id, Long ownerId);
+
+    /** Used to reset the demo account's data. Must run inside a transaction. */
+    void deleteAllByOwnerId(Long ownerId);
 }

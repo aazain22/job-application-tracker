@@ -5,6 +5,7 @@ import toast from 'react-hot-toast'
 import { Link } from 'react-router'
 import { z } from 'zod'
 import { DEMO_USER } from '../api/auth'
+import { getErrorMessage } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import AuthCard, { FormField } from '../components/AuthCard'
 import { inputClass, submitClass } from '../lib/styles'
@@ -33,7 +34,7 @@ export default function Login() {
       await login(values) // GuestRoute then redirects to where the user was going
       toast.success('Welcome back!')
     } catch (e) {
-      setServerError(e instanceof Error ? e.message : 'Login failed')
+      setServerError(getErrorMessage(e, 'Login failed'))
     }
   }
 
@@ -57,6 +58,11 @@ export default function Login() {
         <button type="submit" disabled={isSubmitting} className={submitClass}>
           {isSubmitting ? 'Logging in...' : 'Log in'}
         </button>
+        {isSubmitting && (
+          <p className="text-center text-xs text-slate-500">
+            The free server sleeps when idle, so the first login can take up to a minute.
+          </p>
+        )}
         <button
           type="button"
           onClick={fillDemo}

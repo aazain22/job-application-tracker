@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import toast from 'react-hot-toast'
 import { Link } from 'react-router'
 import { z } from 'zod'
+import { getErrorMessage } from '../api/client'
 import { useAuth } from '../auth/useAuth'
 import AuthCard, { FormField } from '../components/AuthCard'
 import { inputClass, submitClass } from '../lib/styles'
@@ -41,7 +42,7 @@ export default function Register() {
       await registerUser({ name, email, password }) // GuestRoute then redirects to the dashboard
       toast.success('Account created!')
     } catch (e) {
-      setServerError(e instanceof Error ? e.message : 'Sign up failed')
+      setServerError(getErrorMessage(e, 'Sign up failed'))
     }
   }
 
