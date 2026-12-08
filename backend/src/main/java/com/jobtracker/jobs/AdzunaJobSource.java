@@ -103,7 +103,9 @@ class AdzunaJobSource implements JobSource {
                 parseInstant(job.created()),
                 JobText.truncate(description, 280),
                 job.redirectUrl(),
-                NAME);
+                NAME,
+                // Adzuna's API only returns a short excerpt of each description, so AI matching sees less here.
+                JobText.truncate(description, JobPosting.MAX_DESCRIPTION_LENGTH));
     }
 
     /** Adzuna has no work-mode field, so it's a best guess from the text. Most listings are on-site. */

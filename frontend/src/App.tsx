@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard'
 import Jobs from './pages/Jobs'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
+import Profile from './pages/Profile'
 import Register from './pages/Register'
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
           <Route path="/applications/new" element={<NewApplicationForm />} />
           <Route path="/applications/:id/edit" element={<ApplicationForm />} />
           <Route path="/jobs" element={<Jobs />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
       </Route>
 

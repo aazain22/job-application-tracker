@@ -1,5 +1,6 @@
 package com.jobtracker.jobs;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.Instant;
 
 /**
@@ -12,6 +13,7 @@ import java.time.Instant;
  * @param summary        short plain-text description
  * @param applyUrl       the job's page on the source site, which links to the company's application
  * @param source         name of the site the job came from, shown as "via ..."
+ * @param description    longer plain-text description, kept on the server for AI matching (not sent to the browser)
  */
 public record JobPosting(
         String id,
@@ -28,5 +30,9 @@ public record JobPosting(
         Instant postedAt,
         String summary,
         String applyUrl,
-        String source) {
+        String source,
+        @JsonIgnore String description) {
+
+    /** Descriptions are cut to this length: a small local model reads ~1,500 tokens quickly, not 10,000. */
+    static final int MAX_DESCRIPTION_LENGTH = 6000;
 }

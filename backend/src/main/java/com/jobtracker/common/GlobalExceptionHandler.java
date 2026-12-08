@@ -64,6 +64,21 @@ public class GlobalExceptionHandler {
         return problem(HttpStatus.SERVICE_UNAVAILABLE, "Job search unavailable", ex.getMessage());
     }
 
+    @ExceptionHandler(AiUnavailableException.class)
+    public ProblemDetail handleAiUnavailable(AiUnavailableException ex) {
+        return problem(HttpStatus.SERVICE_UNAVAILABLE, "AI matching unavailable", ex.getMessage());
+    }
+
+    @ExceptionHandler(ProfileIncompleteException.class)
+    public ProblemDetail handleProfileIncomplete(ProfileIncompleteException ex) {
+        return problem(HttpStatus.BAD_REQUEST, "Profile incomplete", ex.getMessage());
+    }
+
+    @ExceptionHandler(DailyLimitExceededException.class)
+    public ProblemDetail handleDailyLimit(DailyLimitExceededException ex) {
+        return problem(HttpStatus.TOO_MANY_REQUESTS, "Daily limit reached", ex.getMessage());
+    }
+
     @ExceptionHandler(NoResourceFoundException.class)
     public ProblemDetail handleNoRoute(NoResourceFoundException ex) {
         return problem(HttpStatus.NOT_FOUND, "Not found", "No endpoint at this path");

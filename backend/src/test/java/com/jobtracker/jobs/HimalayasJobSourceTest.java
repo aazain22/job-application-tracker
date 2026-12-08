@@ -37,6 +37,7 @@ class HimalayasJobSourceTest {
                   "locationRestrictions": ["India"],
                   "pubDate": 1796639228,
                   "excerpt": "<p>Build &amp; ship <strong>APIs</strong></p>",
+                  "description": "<div><h3>Full role:</h3><ul><li>Java, Spring &amp; SQL</li></ul></div>",
                   "applicationLink": "https://himalayas.app/companies/acme/jobs/java-dev?utm_source=api",
                   "someNewField": "ignored"
                 },
@@ -87,6 +88,7 @@ class HimalayasJobSourceTest {
         assertThat(first.postedAt()).isEqualTo(Instant.ofEpochSecond(1796639228));
         assertThat(first.summary()).isEqualTo("Build & ship APIs");
         assertThat(first.applyUrl()).isEqualTo("https://himalayas.app/companies/acme/jobs/java-dev?utm_source=api");
+        assertThat(first.description()).isEqualTo("Full role: Java, Spring & SQL");
 
         JobPosting second = page.jobs().get(1);
         assertThat(second.location()).isEqualTo("Anywhere");

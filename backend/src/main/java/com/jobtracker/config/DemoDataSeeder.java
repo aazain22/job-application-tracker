@@ -36,6 +36,13 @@ public class DemoDataSeeder implements ApplicationRunner {
     public static final String DEMO_EMAIL = "demo@jobtracker.dev";
     public static final String DEMO_PASSWORD = "demo1234"; // public on purpose: shown on the login page
 
+    static final String DEMO_SKILLS = """
+            Java developer with 1 year of experience (internship + projects).
+            Skills: Java 21, Spring Boot, Spring Security, JPA/Hibernate, REST APIs, PostgreSQL, JUnit,
+            React, TypeScript, Tailwind CSS, Git, Docker basics.
+            Built and deployed a full-stack job tracker (Spring Boot on Render, React on Vercel).
+            B.Tech in Computer Science. Looking for backend or full-stack roles.""";
+
     private static final Logger log = LoggerFactory.getLogger(DemoDataSeeder.class);
 
     /** One sample application; appliedDate is "daysAgo" days before today so the data never looks stale. */
@@ -79,6 +86,7 @@ public class DemoDataSeeder implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         User demo = users.findByEmail(DEMO_EMAIL)
                 .orElseGet(() -> users.save(new User("Demo User", DEMO_EMAIL, passwordEncoder.encode(DEMO_PASSWORD))));
+        demo.setSkills(DEMO_SKILLS); // so "Analyze match" works right away on the demo account
 
         applications.deleteAllByOwnerId(demo.getId()); // only the demo user's data
         LocalDate today = LocalDate.now();

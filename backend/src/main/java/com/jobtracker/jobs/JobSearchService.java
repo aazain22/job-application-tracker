@@ -7,6 +7,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -25,12 +26,16 @@ public class JobSearchService {
     static final int MAX_PAGE = 25;
     static final int MAX_QUERY_LENGTH = 100;
     private static final int MAX_CACHED_PAGES = 500;
+    private static final int MAX_REMEMBERED_JOBS = 5000;
+    /** How long a job can still be analyzed after it was shown in search results. */
+    private static final Duration JOB_MEMORY = Duration.ofHours(6);
 
     private static final Logger log = LoggerFactory.getLogger(JobSearchService.class);
 
     private final Map<JobMarket, JobSource> sources = new EnumMap<>(JobMarket.class);
     private final Duration cacheTtl;
     private final Map<String, CachedPage> cache = new ConcurrentHashMap<>();
+    private final Map<String, RememberedJob> recentJobs = new ConcurrentHashMap<>();
 
     public JobSearchService(List<JobSource> sources, @Value("${app.jobs.cache-ttl:1h}") Duration cacheTtl) {
         sources.forEach(source -> this.sources.put(source.market(), source));
@@ -68,7 +73,31 @@ public class JobSearchService {
             cache.clear(); // simple size limit; the cache only exists to save repeat calls
         }
         cache.put(key, new CachedPage(result, Instant.now().plus(cacheTtl)));
+        remember(result.jobs());
         return result;
+    }
+
+    /**
+     * A job from recent search results, looked up by id. AI matching uses this so the job text always comes from
+     * the job site, never from the browser. Empty when the job hasn't been shown recently (or the server restarted).
+     */
+    public Optional<JobPosting> findJob(String id) {
+        RememberedJob remembered = id == null ? null : recentJobs.get(id);
+        if (remembered == null || remembered.expiresAt().isBefore(Instant.now())) {
+            return Optional.empty();
+        }
+        return Optional.of(remembered.job());
+    }
+
+    private void remember(List<JobPosting> jobs) {
+        if (recentJobs.size() + jobs.size() > MAX_REMEMBERED_JOBS) {
+            recentJobs.values().removeIf(r -> r.expiresAt().isBefore(Instant.now()));
+            if (recentJobs.size() + jobs.size() > MAX_REMEMBERED_JOBS) {
+                recentJobs.clear();
+            }
+        }
+        Instant expiresAt = Instant.now().plus(JOB_MEMORY);
+        jobs.forEach(job -> recentJobs.put(job.id(), new RememberedJob(job, expiresAt)));
     }
 
     /** Trims and shortens the search words. Blank means "no keywords" (newest jobs). */
@@ -81,5 +110,8 @@ public class JobSearchService {
     }
 
     private record CachedPage(JobSearchPage page, Instant expiresAt) {
+    }
+
+    private record RememberedJob(JobPosting job, Instant expiresAt) {
     }
 }

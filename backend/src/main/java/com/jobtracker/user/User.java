@@ -26,9 +26,15 @@ public class User {
     @Column(nullable = false, length = 100)
     private String passwordHash; // BCrypt hash, never the plain password
 
+    /** Free text from the Profile page: skills and experience. AI job matching compares jobs with this. */
+    @Column(length = MAX_SKILLS_LENGTH)
+    private String skills;
+
     @CreationTimestamp
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
+
+    public static final int MAX_SKILLS_LENGTH = 2000;
 
     protected User() {
         // required by JPA
@@ -44,5 +50,10 @@ public class User {
     public String getName() { return name; }
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }
+    public String getSkills() { return skills; }
+
+    public void setSkills(String skills) {
+        this.skills = skills == null || skills.isBlank() ? null : skills.trim();
+    }
     public Instant getCreatedAt() { return createdAt; }
 }

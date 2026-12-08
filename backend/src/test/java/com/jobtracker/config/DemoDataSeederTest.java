@@ -43,6 +43,7 @@ class DemoDataSeederTest {
         User demo = users.findByEmail(DemoDataSeeder.DEMO_EMAIL).orElseThrow();
         assertThat(users.count()).isEqualTo(1);
         assertThat(countFor(demo)).isEqualTo(DemoDataSeeder.SAMPLES.size()).isEqualTo(20);
+        assertThat(demo.getSkills()).startsWith("Java developer"); // so AI matching works on the demo account
     }
 
     @Test

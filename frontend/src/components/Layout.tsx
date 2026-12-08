@@ -20,7 +20,9 @@ export default function Layout() {
             <NavLink to="/jobs" className={linkClass}>Find Jobs</NavLink>
             <NavLink to="/applications/new" className={linkClass}>+ Add</NavLink>
             <span className="mx-2 hidden h-6 w-px bg-slate-200 sm:block" />
-            <span className="hidden text-sm text-slate-500 sm:block">Hi, {user?.name.split(' ')[0]}</span>
+            <NavLink to="/profile" className={linkClass} title="Your profile">
+              Hi, {user?.name.split(' ')[0]}
+            </NavLink>
             <button
               onClick={logout} // ProtectedRoute then redirects to /login
               className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-200"

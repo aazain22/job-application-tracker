@@ -96,7 +96,9 @@ class HimalayasJobSource implements JobSource {
                 job.pubDate() != null ? Instant.ofEpochSecond(job.pubDate()) : null,
                 JobText.truncate(JobText.plain(job.excerpt()), 280),
                 job.applicationLink(),
-                NAME);
+                NAME,
+                JobText.truncate(JobText.plain(job.description() != null ? job.description() : job.excerpt()),
+                        JobPosting.MAX_DESCRIPTION_LENGTH));
     }
 
     /** Where candidates may live. An empty list means anywhere. */
@@ -141,6 +143,7 @@ class HimalayasJobSource implements JobSource {
             List<String> locationRestrictions,
             Long pubDate,
             String excerpt,
+            String description,
             String applicationLink) {
     }
 }

@@ -60,7 +60,8 @@ class JobControllerTest {
     void returnsSearchResults() throws Exception {
         JobPosting job = new JobPosting("g1", "Java Developer", "Acme", null, "India", "Remote", "Full Time",
                 1_500_000L, 2_500_000L, "INR", "year", Instant.parse("2026-12-05T08:30:00Z"),
-                "Build APIs", "https://himalayas.app/companies/acme/jobs/java-dev", "Himalayas");
+                "Build APIs", "https://himalayas.app/companies/acme/jobs/java-dev", "Himalayas",
+                "Full description kept on the server");
         when(jobSearchService.search(JobMarket.REMOTE, "java", 2))
                 .thenReturn(new JobSearchPage(List.of(job), 2, true, "Himalayas", "https://himalayas.app"));
 
@@ -73,7 +74,8 @@ class JobControllerTest {
                 .andExpect(jsonPath("$.jobs[0].title").value("Java Developer"))
                 .andExpect(jsonPath("$.jobs[0].salaryMin").value(1_500_000))
                 .andExpect(jsonPath("$.jobs[0].postedAt").value("2026-12-05T08:30:00Z"))
-                .andExpect(jsonPath("$.jobs[0].applyUrl").value("https://himalayas.app/companies/acme/jobs/java-dev"));
+                .andExpect(jsonPath("$.jobs[0].applyUrl").value("https://himalayas.app/companies/acme/jobs/java-dev"))
+                .andExpect(jsonPath("$.jobs[0].description").doesNotExist()); // server-side only
     }
 
     @Test
